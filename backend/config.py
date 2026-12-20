@@ -49,11 +49,17 @@ MAX_CONVERSATION_MESSAGES = 10
 # 4. FRONTEND CONFIGURATION
 # ============================================
 
+DEFAULT_CORS_ORIGINS = (
+    "http://localhost:5500,"
+    "http://127.0.0.1:5500,"
+    "https://wintershield-ai-240brc.amplify.app"
+)
+
 CORS_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
         "CORS_ORIGINS",
-        "http://localhost:5500,http://127.0.0.1:5500"
+        DEFAULT_CORS_ORIGINS
     ).split(",")
     if origin.strip()
 ]
