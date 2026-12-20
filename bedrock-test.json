@@ -1,0 +1,1 @@
+{"modelId": "apac.amazon.nova-lite-v1:0", "messages": [{"role": "user", "content": [{"text": "Reply only: WinterShield AI connection successful."}]}], "inferenceConfig": {"maxTokens": 60, "temperature": 0.2}}

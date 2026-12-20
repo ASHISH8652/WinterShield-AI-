@@ -1,0 +1,52 @@
+
+@media (max-width: 900px) {
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome,
+    .location-panel,
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .header {
+        padding: 18px;
+    }
+
+    .live-label {
+        display: none;
+    }
+
+    .welcome h2,
+    .section-heading h2 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 400px) {
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 22px 14px;
+    }
+
+    .metric-card,
+    .info-card,
+    .location-panel {
+        padding: 17px;
+    }
+
+    .risk-panel {
+        padding: 20px;
+    }
+}

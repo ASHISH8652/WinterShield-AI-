@@ -1,0 +1,13 @@
+venv/
+.venv/
+.venv312/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.aws-sam/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store

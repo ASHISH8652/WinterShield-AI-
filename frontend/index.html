@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="WinterShield AI - A winter safety intelligence and community assistance platform."
+    >
+
+    <title>WinterShield AI | Winter Safety Dashboard</title>
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Leaflet Map Stylesheet -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- ========================================= -->
+    <!-- APPLICATION HEADER -->
+    <!-- ========================================= -->
+
+    <header class="main-header">
+
+        <div class="brand">
+            <h1>❄️ WinterShield AI</h1>
+            <p>Winter Safety Intelligence & Community Assistance</p>
+        </div>
+
+    </header>
+
+
+    <!-- ========================================= -->
+    <!-- MAIN DASHBOARD -->
+    <!-- ========================================= -->
+
+    <main class="container">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+
+            <h2>Winter Safety Dashboard</h2>
+
+            <p>
+                Monitor local environmental conditions, understand
+                potential winter-related risks and make informed
+                safety decisions.
+            </p>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- LOCATION SEARCH -->
+        <!-- ========================================= -->
+
+        <section class="location-panel">
+
+            <div class="location-info">
+
+                <h3>📍 Choose Your Location</h3>
+
+                <p id="locationName">
+                    Bhubaneswar (default location)
+                </p>
+
+            </div>
+
+
+            <!-- Location Search -->
+            <div class="location-search">
+
+                <label for="locationSearch">
+                    Search any city or town
+                </label>
+
+                <div class="search-input-wrapper">
+
+                    <input
+                        type="search"
+                        id="locationSearch"
+                        placeholder="Example: Puri, Odisha"
+                        autocomplete="off"
+                    >
+
+                    <button
+                        id="searchLocationBtn"
+                        type="button"
+                    >
+                        Search
+                    </button>
+
+                </div>
+
+
+                <!-- Search Results -->
+                <div
+                    id="locationResults"
+                    class="location-results"
+                    aria-live="polite"
+                ></div>
+
+
+                <!-- Search Status -->
+                <p
+                    id="searchMessage"
+                    class="search-message"
+                    aria-live="polite"
+                >
+                    Search and select a location to view its winter risk.
+                </p>
+
+            </div>
+
+
+            <!-- Location Actions -->
+            <div class="location-actions">
+
+                <button
+                    id="locationBtn"
+                    type="button"
+                >
+                    Use My Location
+                </button>
+
+                <button
+                    id="refreshBtn"
+                    type="button"
+                >
+                    ↻ Refresh Data
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- INTERACTIVE WINTER SAFETY MAP -->
+        <!-- ========================================= -->
+
+        <section class="map-section">
+
+            <div class="section-heading">
+
+                <h2>🗺️ Winter Safety Map</h2>
+
+                <p>
+                    Explore your selected location geographically.
+                </p>
+
+            </div>
+
+            <div id="winterMap"></div>
+
+            <p
+                id="mapLocationStatus"
+                class="map-status"
+                aria-live="polite"
+            >
+                Preparing map...
+            </p>
+
+            <p class="map-disclaimer">
+                Map provided by OpenStreetMap. The marker shows your
+                selected location, not a verified assistance centre.
+            </p>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- WINTER HELP NETWORK -->
+        <!-- ========================================= -->
+
+        <section class="assistance-section">
+
+            <div class="section-heading">
+
+                <h2>🤝 Winter Help Network</h2>
+
+                <p>
+                    Explore winter assistance resources and submit a
+                    demonstration request for essential supplies.
+                </p>
+
+            </div>
+
+
+            <!-- Demonstration Data Notice -->
+            <div class="demo-notice">
+
+                <strong>Demonstration mode:</strong>
+
+                All centres and inventory shown below are sample
+                records. They are not verified real-world services
+                or confirmed stock.
+
+            </div>
+
+
+            <!-- Assistance Centres -->
+            <div class="assistance-block">
+
+                <h3>📍 Assistance Centres</h3>
+
+                <div
+                    id="centresContainer"
+                    class="assistance-grid"
+                >
+                    <p>Loading assistance centres...</p>
+                </div>
+
+            </div>
+
+
+            <!-- Resource Inventory -->
+            <div class="assistance-block">
+
+                <h3>📦 Available Resources (Demo)</h3>
+
+                <div
+                    id="inventoryContainer"
+                    class="assistance-grid"
+                >
+                    <p>Loading resource inventory...</p>
+                </div>
+
+            </div>
+
+
+            <!-- Assistance Request Form -->
+            <div class="assistance-block request-block">
+
+                <h3>📝 Request Winter Assistance</h3>
+
+                <form id="assistanceForm">
+
+                    <div class="form-group">
+
+                        <label for="requestResource">
+                            Select Resource
+                        </label>
+
+                        <select
+                            id="requestResource"
+                            required
+                        >
+                            <option value="">
+                                Choose a resource
+                            </option>
+
+                            <option value="Blankets">
+                                Blankets
+                            </option>
+
+                            <option value="Warm Clothes">
+                                Warm Clothes
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="requestQuantity">
+                            Required Quantity
+                        </label>
+
+                        <input
+                            type="number"
+                            id="requestQuantity"
+                            min="1"
+                            max="100"
+                            value="1"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="requestLocation">
+                            Your Location
+                        </label>
+
+                        <input
+                            type="text"
+                            id="requestLocation"
+                            placeholder="Example: Bhubaneswar, Odisha"
+                            maxlength="150"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="requestDescription">
+                            Additional Information (Optional)
+                        </label>
+
+                        <textarea
+                            id="requestDescription"
+                            placeholder="Describe your assistance requirement..."
+                            maxlength="500"
+                            rows="4"
+                        ></textarea>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        id="submitRequestBtn"
+                    >
+                        Submit Demo Request
+                    </button>
+
+                </form>
+
+
+                <!-- Request Submission Message -->
+                <div
+                    id="requestMessage"
+                    class="request-message"
+                    aria-live="polite"
+                ></div>
+
+            </div>
+
+
+            <!-- Check Request Status -->
+            <div class="assistance-block">
+
+                <h3>🔎 Check Request Status</h3>
+
+                <div class="request-status-search">
+
+                    <input
+                        type="text"
+                        id="requestIdInput"
+                        placeholder="Enter your request ID"
+                        aria-label="Assistance request ID"
+                    >
+
+                    <button
+                        type="button"
+                        id="checkRequestBtn"
+                    >
+                        Check Status
+                    </button>
+
+                </div>
+
+
+                <!-- Request Status Result -->
+                <div
+                    id="requestStatusResult"
+                    class="request-message"
+                    aria-live="polite"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- WINTERSHIELD AI ASSISTANT - NEW SECTION -->
+        <!-- ========================================= -->
+
+        <section class="assistant-section" id="aiAssistant">
+
+            <div class="section-heading">
+
+                <h2>🤖 WinterShield AI Assistant</h2>
+
+                <p>
+                    Your intelligent winter safety companion.
+                    Ask questions about cold weather, fog, air quality
+                    and practical safety precautions.
+                </p>
+
+            </div>
+
+
+            <div class="chat-container">
+
+                <!-- CHAT MESSAGES -->
+                <div
+                    class="chat-messages"
+                    id="chatMessages"
+                    aria-live="polite"
+                    aria-label="Conversation with WinterShield AI"
+                >
+
+                    <div class="chat-message assistant-message">
+
+                        <strong>❄️ WinterShield AI</strong>
+
+                        <p>
+                            Hello! Welcome to WinterShield AI.
+                            I can help you understand winter risks
+                            and learn practical safety precautions.
+                            How can I help you today?
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CHAT INPUT -->
+                <form id="chatForm" class="chat-form">
+
+                    <label for="chatInput">
+                        Ask your question
+                    </label>
+
+                    <div class="chat-input-wrapper">
+
+                        <input
+                            type="text"
+                            id="chatInput"
+                            placeholder="Example: What precautions should I take during dense fog?"
+                            maxlength="2000"
+                            autocomplete="off"
+                            required
+                        >
+
+                        <button
+                            type="submit"
+                            id="chatSendBtn"
+                        >
+                            Send
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <!-- CHAT STATUS -->
+                <p
+                    id="chatStatus"
+                    class="chat-status"
+                    aria-live="polite"
+                ></p>
+
+
+                <!-- AI SAFETY NOTICE -->
+                <div class="assistant-disclaimer">
+
+                    <strong>Safety Notice:</strong>
+
+                    AI-generated guidance is informational only.
+                    It does not replace official weather alerts,
+                    emergency services or professional medical advice.
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- WINTER RISK OVERVIEW -->
+        <!-- ========================================= -->
+
+        <section class="risk-panel">
+
+            <h2>Winter Risk Assessment</h2>
+
+            <div class="risk-status">
+
+                <span>Current Risk Level:</span>
+
+                <strong id="riskLevel">
+                    Loading...
+                </strong>
+
+            </div>
+
+            <p id="riskScore">
+                Risk Score: --
+            </p>
+
+            <p id="riskMessage">
+                Fetching environmental information...
+            </p>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- ENVIRONMENTAL METRICS -->
+        <!-- ========================================= -->
+
+        <section class="metrics-section">
+
+            <h2>Environmental Conditions</h2>
+
+            <div class="metrics-grid">
+
+                <!-- Temperature -->
+                <article class="metric-card">
+
+                    <h3>🌡️ Temperature</h3>
+
+                    <p id="temperature">--</p>
+
+                </article>
+
+
+                <!-- Visibility -->
+                <article class="metric-card">
+
+                    <h3>🌫️ Visibility</h3>
+
+                    <p id="visibility">--</p>
+
+                </article>
+
+
+                <!-- Air Quality -->
+                <article class="metric-card">
+
+                    <h3>🌍 Air Quality (US AQI)</h3>
+
+                    <p id="aqi">--</p>
+
+                </article>
+
+
+                <!-- Wind Speed -->
+                <article class="metric-card">
+
+                    <h3>💨 Wind Speed</h3>
+
+                    <p id="windSpeed">--</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- RISK DETAILS -->
+        <!-- ========================================= -->
+
+        <section class="details-section">
+
+            <!-- Risk Factors -->
+            <article class="details-card">
+
+                <h2>⚠️ Risk Factors</h2>
+
+                <ul id="riskReasons">
+
+                    <li>
+                        Waiting for environmental data...
+                    </li>
+
+                </ul>
+
+            </article>
+
+
+            <!-- Safety Recommendations -->
+            <article class="details-card">
+
+                <h2>🛡️ Safety Recommendations</h2>
+
+                <ul id="precautions">
+
+                    <li>
+                        Safety recommendations will appear here.
+                    </li>
+
+                </ul>
+
+            </article>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- DATA INFORMATION -->
+        <!-- ========================================= -->
+
+        <section class="data-information">
+
+            <p>
+                <strong>Data Source:</strong>
+                Open-Meteo Weather and Air Quality APIs.
+            </p>
+
+            <p>
+                Visibility is based on modelled hourly weather data,
+                not a direct local visibility sensor.
+            </p>
+
+            <p>
+                Winter risk levels are generated using prototype
+                rule-based thresholds. They are not official government
+                warnings or guarantees of travel safety.
+            </p>
+
+            <p id="lastUpdated">
+                Last updated: Waiting for data...
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================================= -->
+    <!-- FOOTER -->
+    <!-- ========================================= -->
+
+    <footer class="main-footer">
+
+        <p>
+            © 2026 WinterShield AI.
+            Built for Winter Hacks 2026.
+        </p>
+
+        <p>
+            Stay Aware. Stay Prepared. Stay Safe.
+        </p>
+
+    </footer>
+
+
+    <!-- ========================================= -->
+    <!-- JAVASCRIPT LIBRARIES -->
+    <!-- ========================================= -->
+
+    <!-- Leaflet Map Library -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Main Application -->
+    <script type="module" src="js/app.js"></script>
+    <!-- WinterShield AI Assistant -->
+    <script type="module" src="js/assistant.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,72 @@
+
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Description: WinterShield AI - Winter Safety Intelligence Platform
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 60
+    MemorySize: 512
+    Environment:
+      Variables:
+        BEDROCK_MODEL_ID: apac.amazon.nova-lite-v1:0
+
+Resources:
+
+  WinterShieldAPI:
+    Type: AWS::Serverless::Api
+    Properties:
+      Name: WinterShieldAPI
+      StageName: Prod
+
+  WinterShieldFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: WinterShieldAIBackend
+      CodeUri: .
+      Handler: backend.lambda_function.handler
+      Description: WinterShield AI FastAPI backend
+
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: WinterCentres
+
+        - DynamoDBCrudPolicy:
+            TableName: WinterInventory
+
+        - DynamoDBCrudPolicy:
+            TableName: WinterRequests
+
+        - Statement:
+            - Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+                - bedrock:InvokeModelWithResponseStream
+              Resource: '*'
+
+      Events:
+        API:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WinterShieldAPI
+            Path: /{proxy+}
+            Method: ANY
+
+        RootAPI:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WinterShieldAPI
+            Path: /
+            Method: ANY
+
+Outputs:
+
+  WinterShieldAPIURL:
+    Description: API Gateway endpoint
+    Value: !Sub 'https://${WinterShieldAPI}.execute-api.${AWS::Region}.amazonaws.com/Prod/'
+
+  WinterShieldLambda:
+    Description: Lambda function name
+    Value: !Ref WinterShieldFunction
