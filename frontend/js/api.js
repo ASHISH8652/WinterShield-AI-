@@ -20,7 +20,7 @@ Responsibilities:
 // 1. API CONFIGURATION
 // ============================================
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://p9ozsh6lfd.execute-api.ap-south-1.amazonaws.com/Prod";
 
 const GEOCODING_URL =
     "https://geocoding-api.open-meteo.com/v1/search";
